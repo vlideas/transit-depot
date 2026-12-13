@@ -8,6 +8,14 @@
 
 ![Transit Depot stock screen with synthetic parcels](docs/stock.png)
 
+## Try it in your browser — no installation
+
+[Open the free WordPress Playground demo](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fvlideas.com%2Ftransit-depot%2Fdemo-blueprint.json) · [Instructions and privacy notes](https://vlideas.com/transit-depot/?ref=github-demo#demo)
+
+The actual 0.3.1 plugin loads with synthetic cargo: 94 good + 3 HOLD, 90 allocated to DEMO-OUT. Enter **88 actually loaded** and a reason, then confirm. Expected result: **88 shipped, 6 available good + 3 HOLD remaining**. This shorter, one-departure demo differs from the two-departure example below.
+
+This opens the external WordPress Playground service, with its own privacy and network behavior. It runs the sandbox in your browser and may autosave it; closing the tab does not guarantee deletion. Use Playground tools to delete the saved demo. **Invented data only: never enter real cargo or personal details.** Initial loading can take a minute and needs sufficient device memory. No VLideas account, payment, or cargo telemetry. A demo click is not a recorded completed journey. The installable ZIP remains available if your browser cannot run Playground.
+
 ## Install in WordPress
 
 1. Download **transit-depot-0.3.1.zip** from the release. GitHub's automatic “Source code” archive is the development repository, **not** the installable plugin ZIP.
