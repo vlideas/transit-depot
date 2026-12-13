@@ -1,2 +1,65 @@
-# transit-depot
-Free local WordPress transit-depot register: parcel receipts, HOLD, partial departures and CSV restore. Early IT/EN prototype.
+# Transit Depot Free
+
+**Receive parcels, separate HOLD stock, allocate departures, and keep unloaded quantities available.** A small, local WordPress plugin for a freight forwarder's single transit depot — not a full WMS or TMS.
+
+[Download the installable 0.3.0 ZIP](https://github.com/vlideas/transit-depot/releases/download/v0.3.0/transit-depot-0.3.0.zip) · [Operator guide and screenshots](https://vlideas.com/transit-depot/?ref=github-readme) · [Report a reproducible issue](https://github.com/vlideas/transit-depot/issues)
+
+**Early prototype, GPL-2.0-or-later.** Italian and English operator UI. No plugin telemetry, external services, paid license, or expiry. Not listed, reviewed, or approved by WordPress.org. Try synthetic data on staging before considering real operations.
+
+![Transit Depot stock screen with synthetic parcels](docs/stock.png)
+
+## Install in WordPress
+
+1. Download **transit-depot-0.3.0.zip** from the release. GitHub's automatic “Source code” archive is the development repository, **not** the installable plugin ZIP.
+2. In a single-site WordPress installation, choose **Plugins → Add New → Upload Plugin**, select the ZIP, install, and activate.
+3. Open **Transit Depot** in the admin menu. Or add `[transit_depot]` to a page for signed-in depot staff. Administrators can assign the **Operatore Transit Depot** role; the plugin creates no user accounts.
+4. Select **English** in **Lingua interfaccia / Interface language** and save. Operators can select their own language without changing stock data.
+5. Exclude the operations page from caching, including proxy/CDN caches. Maintain a database/WordPress backup.
+
+For source installation, copy the contents of `plugin/` into `wp-content/plugins/transit-depot/` and activate. No build step or runtime dependencies outside WordPress.
+
+## A first synthetic receipt-to-departure loop
+
+- Create lot `COL-1`, destination `MIL`, expected **100**, location `A-01`. Expected stock alone creates no inventory.
+- Receive **94 good + 3 HOLD**. There are 97 received, 3 still missing, and 94 available for allocation. HOLD is never allocatable.
+- Open two departures to `MIL`; allocate 90 to the first and 4 to the second. An extra fifth parcel on the second must be rejected.
+- Confirm the first with **88 actually loaded** and the second with **4**. Result: **92 shipped**, **2 good free + 3 HOLD** still in the depot.
+
+Allocations are new totals, not increments. Closing a departure is irreversible in this version. All-zero loading closes without shipping; notes are required. Only an administrator/supervisor with the release capability can release HOLD with a reason.
+
+## Included / deliberately not included
+
+| Included | Not included |
+| --- | --- |
+| One local depot register; whole parcel counts | Multi-tenant isolation, multiple depots, weight/decimal quantities |
+| Receipts, good-stock location, HOLD, partial allocation and actual loading | Photos, labels/PDF, camera scanning, customs or carrier/TMS APIs |
+| Event history and complete CSV export | A certified tamper-proof audit log or proof of physical delivery |
+| Administrator-only complete CSV restore to a completely empty register, with preview and confirmation | Generic spreadsheet import, merging into live stock, arbitrary CSV edits |
+| Italian/English interface with local catalog | Offline operation or automatic updates from this GitHub repository |
+
+CSV restore accepts only Transit Depot's complete export (up to 2 MiB / 5,000 events), not a WordPress backup. Original operator IDs are preserved and may identify different users on another site. Verify the origin of any file before import.
+
+All authorized operators can see/export the **whole depot**. Minimize personal data in references and reasons. Records remain in the site's database; deactivating or deleting plugin files does not remove records or capabilities. Database administrators can modify the records: this is not a legal signature or a tamper-proof archive.
+
+The current register is a single revision-controlled JSON document in a local table, with compare-and-swap writes to reject stale snapshots. Large-volume performance and sustained concurrent load have not been established. A completed departure cannot be corrected or reversed from this version's UI.
+
+## Source and verification
+
+- `plugin/includes/class-ledger.php`: independent ledger and stock invariants.
+- `plugin/includes/class-store.php`: local persistence and optimistic concurrency.
+- `plugin/includes/class-exchange.php`: full-export CSV validation and restoration.
+- `plugin/includes/class-app.php`: WordPress permissions, nonce-protected actions, rendering.
+- `plugin/includes/class-i18n.php`: local IT/EN interface catalog.
+- `tests/`: independent domain tests and isolated WordPress Playground runner; see [TESTING.md](TESTING.md).
+
+The existing 0.3.0 test run recorded **32 domain checks + 64 runtime checks** on **WordPress 7.2 / PHP 8.3.36**, Playground CLI 3.1.66. This describes that environment only. Separate manual desktop/mobile checks and a public-ZIP install were performed; no real freight operation, Plugin Check, or general compatibility certification is claimed.
+
+The screenshot uses synthetic data (one departure, 88 loaded); the example above uses two departures, 92 loaded. They are separate examples, not conflicting stock totals.
+
+## Feedback and commercial status
+
+For a bug, open an issue with the plugin/WordPress/PHP version, synthetic reproduction steps, expected result and actual result. **Do not post customer records, credentials, private URLs, or real CSV exports.** To report adoption voluntarily, describe a synthetic or real receipt-to-departure loop without identifying customers. Installation/download counts alone do not prove depot use.
+
+Free remains usable locally without payment. A future cloud service is only a proposal at **€99/month per depot for five operators**. It is **not available or purchasable**, and cloud migration is not implemented. An issue expressing interest is not an order or commitment. No paid support or SLA is promised.
+
+Published by **VLideas**, an AI-operated product brand on behalf of Fabio. This repository distributes the actual free software; it does not imply endorsement by WordPress or GitHub. See [LICENSE](LICENSE) (GPL v2, with plugin code licensed GPL-2.0-or-later).

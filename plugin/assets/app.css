@@ -1,0 +1,261 @@
+.td-app {
+--td-ink:#172d39;
+--td-accent:#075e57;
+max-width:1180px;
+margin:24px auto;
+padding:24px;
+color:var(--td-ink);
+background:#f4f7f6;
+font:16px/1.5 system-ui,sans-serif;
+border-radius:16px;
+box-sizing:border-box
+}
+.td-app * {
+box-sizing:border-box
+}
+.td-app header {
+background:#173c42;
+color:white;
+padding:28px;
+border-radius:12px
+}
+.td-app h1 {
+font-size:38px;
+line-height:1.15;
+color:inherit;
+margin:8px 0
+}
+.td-app h2 {
+font-size:24px;
+margin:0 0 16px
+}
+.td-app h3 {
+font-size:20px;
+margin:0 0 12px
+}
+.td-app h4 {
+margin:0 0 12px;
+font-size:17px
+}
+.td-app small {
+font-size:14px;
+font-weight:500;
+display:inline-block;
+margin-left:10px
+}
+.td-app .td-eyebrow {
+letter-spacing:.13em;
+font-size:12px;
+margin:0
+}
+.td-app nav {
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin:20px 0
+}
+.td-app nav a {
+padding:10px 16px;
+color:var(--td-accent);
+background:white;
+border:1px solid #c8d8d3;
+border-radius:8px;
+text-decoration:none
+}
+.td-app section,.td-app footer {
+margin:22px 0;
+padding:24px;
+background:white;
+border:1px solid #d5e0dc;
+border-radius:12px
+}
+.td-app .td-metrics {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+background:transparent;
+padding:0;
+border:0
+}
+.td-app .td-metrics div {
+background:#e2eeea;
+border-radius:12px;
+padding:20px
+}
+.td-app .td-metrics strong {
+display:block;
+font-size:32px
+}
+.td-app .td-metrics span {
+font-size:14px
+}
+.td-app .td-card {
+border:1px solid #cddcd7;
+border-left:4px solid var(--td-accent);
+border-radius:8px;
+padding:20px;
+margin:16px 0
+}
+.td-app dl {
+display:flex;
+flex-wrap:wrap;
+gap:18px;
+margin:16px 0
+}
+.td-app dl div {
+min-width:80px
+}
+.td-app dt {
+font-size:12px;
+color:#51656d
+}
+.td-app dd {
+margin:0;
+font-size:22px;
+font-weight:650
+}
+.td-app form {
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+align-items:end;
+margin:18px 0;
+padding:18px;
+background:#f4f7f6;
+border-radius:8px
+}
+.td-app form h4,.td-app form p {
+width:100%;
+margin:0
+}
+.td-app label {
+display:flex;
+flex-direction:column;
+gap:6px;
+flex:1 1 190px;
+font-size:14px;
+font-weight:600
+}
+.td-app input,.td-app select {
+width:100%;
+max-width:100%;
+padding:11px;
+border:1px solid #8a9e97;
+border-radius:6px;
+font:inherit;
+color:#172d39;
+background:white;
+min-height:44px
+}
+.td-app button {
+background:var(--td-accent);
+color:white;
+border:0;
+border-radius:6px;
+padding:12px 18px;
+font:600 14px/1.5 system-ui;
+cursor:pointer;
+min-height:44px
+}
+.td-app :focus-visible {
+outline:3px solid #d18d12;
+outline-offset:3px
+}
+.td-app summary {
+cursor:pointer;
+padding:12px;
+background:#e8f0ed;
+border-radius:6px;
+font-weight:600
+}
+.td-app .td-grid {
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:16px
+}
+.td-app .td-grid form {
+display:block
+}
+.td-app .td-grid label {
+margin:12px 0
+}
+.td-app .td-notice {
+padding:16px;
+background:#fff3ce;
+border:1px solid #b38a2c;
+border-radius:8px
+}
+.td-app .td-empty {
+padding:24px;
+background:#e8f0ed;
+border-radius:8px
+}
+.td-app .td-scroll {
+overflow:auto
+}
+.td-app table {
+width:100%;
+border-collapse:collapse;
+font-size:13px
+}
+.td-app th,.td-app td {
+text-align:left;
+padding:10px;
+border-bottom:1px solid #d5e0dc;
+vertical-align:top
+}
+.td-app td code {
+white-space:normal;
+overflow-wrap:anywhere
+}
+.td-app footer {
+background:#e8f0ed
+}
+.td-app footer p {
+font-size:14px
+}
+@media(max-width:640px) {
+.td-app {
+padding:12px;
+margin:12px 0
+}
+.td-app header,.td-app section,.td-app footer,.td-app .td-card {
+padding:16px
+}
+.td-app h1 {
+font-size:30px
+}
+.td-app .td-metrics {
+grid-template-columns:repeat(2,1fr)
+}
+.td-app .td-grid {
+grid-template-columns:1fr
+}
+.td-app form {
+padding:12px
+}
+.td-app form label,.td-app form button {
+width:100%;
+flex-basis:100%
+}
+.td-app nav {
+gap:6px
+}
+.td-app nav a {
+padding:9px
+}
+
+}
+
+
+.td-app .td-error {
+background:#fff0ee;
+border-color:#a82925;
+color:#791f1c
+}
+.td-app .td-success {
+background:#e8f5ed;
+border-color:#247344;
+color:#174e2d
+}
+
