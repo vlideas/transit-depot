@@ -1,0 +1,23 @@
+{
+    "passed": 18,
+    "cases": [
+        "it populated renderer matches immutable 0.3.0 text and markup",
+        "it valid language attribute",
+        "it notice text escaped once",
+        "it hostile notice and style parameter do not inject markup",
+        "it domain exception retains plain ampersand text",
+        "en populated renderer matches immutable 0.3.0 text and markup",
+        "en valid language attribute",
+        "en notice text escaped once",
+        "en hostile notice and style parameter do not inject markup",
+        "en domain exception retains plain ampersand text",
+        "it single sanitized preview token and complete checkbox survive rendering",
+        "it preview GET needs no nonce and cannot mutate ledger",
+        "it array preview rejected safely",
+        "it import mutation still requires valid nonce",
+        "en single sanitized preview token and complete checkbox survive rendering",
+        "en preview GET needs no nonce and cannot mutate ledger",
+        "en array preview rejected safely",
+        "en import mutation still requires valid nonce"
+    ]
+}

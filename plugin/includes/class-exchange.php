@@ -3,6 +3,7 @@ namespace TransitDepot;
 /** Complete, bounded snapshot exchange. Never merges two ledgers. */
 final class Exchange {
     const MAX_BYTES = 2097152;
+    // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plain-text domain error; App::page() escapes at HTML sinks, post() redirects to the escaped notice.
     private static function fail() { throw new \InvalidArgumentException(I18n::t('CSV non valido o incoerente con lo storico. Nessun dato importato.')); }
     private static function cell($value) {
         $value = (string) $value;
@@ -13,7 +14,10 @@ final class Exchange {
     }
     public static function parse($csv) {
         if (!is_string($csv) || $csv === '' || strlen($csv) > self::MAX_BYTES || strpos($csv, "\0") !== false || !preg_match('//u', $csv)) { self::fail(); }
-        $f = fopen('php://temp', 'r+'); fwrite($f, $csv); rewind($f);
+        // php://temp is a bounded in-memory CSV stream, not a site filesystem path.
+        $f = fopen('php://temp', 'r+'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Temporary CSV stream.
+        fwrite($f, $csv); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Temporary CSV stream.
+        rewind($f);
         try {
             if (fgetcsv($f, 0, ',', '"', '') !== array('type','id','reference','destination','expected','received','hold','shipped','location','data_json')) { self::fail(); }
             $data = array('schema'=>1,'lots'=>array(),'departures'=>array(),'events'=>array(),'requests'=>array());
@@ -79,10 +83,12 @@ final class Exchange {
             if ($verified !== $data) { self::fail(); }
             // Return replay-derived typed quantities rather than trusting supplied JSON types.
             return new Ledger($verified);
-        } finally { fclose($f); }
+        } finally {
+            fclose($f); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close temporary CSV stream.
+        }
     }
     public static function csv(Ledger $ledger, $revision) {
-        $stream = fopen('php://temp', 'r+');
+        $stream = fopen('php://temp', 'r+'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Export to temporary CSV stream, not site files.
         $write = function($row) use ($stream) {
             $safe = array_map(function($v) {
                 $v = (string) $v;
@@ -99,9 +105,12 @@ final class Exchange {
         foreach ($data['departures'] as $id => $d) { $write(array('departure',$id,'',$d['destination'],'','','','','',json_encode($d))); }
         foreach ($data['events'] as $e) { $write(array('event',$e['seq'],'','','','','','','',json_encode($e))); }
         foreach ($data['requests'] as $id => $seq) { $write(array('request',$id,'','','','','','','',json_encode(array('seq' => $seq)))); }
-        rewind($stream); $csv = stream_get_contents($stream); fclose($stream); return $csv;
+        rewind($stream); $csv = stream_get_contents($stream);
+        fclose($stream); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close temporary CSV stream.
+        return $csv;
     }
     public static function assertEmpty(Ledger $ledger) {
+        // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plain-text domain error; App::page() escapes at HTML sinks, post() redirects to the escaped notice.
         if ($ledger->data() !== (new Ledger())->data()) { throw new \DomainException(I18n::t('Import consentito solo su registro completamente vuoto. Nessuna unione o sovrascrittura: evita duplicati.')); }
     }
 }

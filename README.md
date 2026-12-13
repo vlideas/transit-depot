@@ -2,7 +2,7 @@
 
 **Receive parcels, separate HOLD stock, allocate departures, and keep unloaded quantities available.** A small, local WordPress plugin for a freight forwarder's single transit depot — not a full WMS or TMS.
 
-[Download the installable 0.3.0 ZIP](https://github.com/vlideas/transit-depot/releases/download/v0.3.0/transit-depot-0.3.0.zip) · [Operator guide and screenshots](https://vlideas.com/transit-depot/?ref=github-readme) · [Report a reproducible issue](https://github.com/vlideas/transit-depot/issues)
+[Download the installable 0.3.1 ZIP](https://github.com/vlideas/transit-depot/releases/download/v0.3.1/transit-depot-0.3.1.zip) · [Operator guide and screenshots](https://vlideas.com/transit-depot/?ref=github-readme) · [Report a reproducible issue](https://github.com/vlideas/transit-depot/issues)
 
 **Early prototype, GPL-2.0-or-later.** Italian and English operator UI. No plugin telemetry, external services, paid license, or expiry. Not listed, reviewed, or approved by WordPress.org. Try synthetic data on staging before considering real operations.
 
@@ -10,7 +10,7 @@
 
 ## Install in WordPress
 
-1. Download **transit-depot-0.3.0.zip** from the release. GitHub's automatic “Source code” archive is the development repository, **not** the installable plugin ZIP.
+1. Download **transit-depot-0.3.1.zip** from the release. GitHub's automatic “Source code” archive is the development repository, **not** the installable plugin ZIP.
 2. In a single-site WordPress installation, choose **Plugins → Add New → Upload Plugin**, select the ZIP, install, and activate.
 3. Open **Transit Depot** in the admin menu. Or add `[transit_depot]` to a page for signed-in depot staff. Administrators can assign the **Operatore Transit Depot** role; the plugin creates no user accounts.
 4. Select **English** in **Lingua interfaccia / Interface language** and save. Operators can select their own language without changing stock data.
@@ -52,7 +52,7 @@ The current register is a single revision-controlled JSON document in a local ta
 - `plugin/includes/class-i18n.php`: local IT/EN interface catalog.
 - `tests/`: independent domain tests and isolated WordPress Playground runner; see [TESTING.md](TESTING.md).
 
-The existing 0.3.0 test run recorded **32 domain checks + 64 runtime checks** on **WordPress 7.2 / PHP 8.3.36**, Playground CLI 3.1.66. This describes that environment only. Separate manual desktop/mobile checks and a public-ZIP install were performed; no real freight operation, Plugin Check, or general compatibility certification is claimed.
+The existing 0.3.1 test run recorded **32 domain checks + 64 runtime checks** on **WordPress 7.2 / PHP 8.3.36**, Playground CLI 3.1.66. This describes that environment only. Separate manual desktop/mobile checks and a public-ZIP install were performed; no real freight operation or general compatibility certification is claimed. Patch 0.3.1 additionally passes 18 regression checks and official Plugin Check 2.2.0 (36 checks, zero errors and warnings). Local exceptions are documented for plain-text exceptions escaped at HTML sinks, php://temp streams and non-mutating views; no global sniff suppression. This does not imply WordPress.org approval.
 
 The screenshot uses synthetic data (one departure, 88 loaded); the example above uses two departures, 92 loaded. They are separate examples, not conflicting stock totals.
 

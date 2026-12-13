@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Transit Depot
  * Description: Registro locale di deposito: ricevimento, ubicazioni, HOLD e partenze con rimanenze e storico.
- * Version: 0.3.0
+ * Version: 0.3.1
  * Author: VLideas
  * License: GPL-2.0-or-later
  * Text Domain: transit-depot
