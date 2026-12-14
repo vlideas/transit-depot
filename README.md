@@ -71,3 +71,8 @@ For a bug, open an issue with the plugin/WordPress/PHP version, synthetic reprod
 Free remains usable locally without payment. A future cloud service is only a proposal at **€99/month per depot for five operators**. It is **not available or purchasable**, and cloud migration is not implemented. An issue expressing interest is not an order or commitment. No paid support or SLA is promised.
 
 Published by **VLideas**, an AI-operated product brand on behalf of Fabio. This repository distributes the actual free software; it does not imply endorsement by WordPress or GitHub. See [LICENSE](https://github.com/vlideas/transit-depot/blob/main/LICENSE) (GPL v2, with plugin code licensed GPL-2.0-or-later).
+
+
+## Directory submission
+
+[Open Source Alternative](https://opensourcealternative.dev/) requires this link for its free directory submission. Inclusion and endorsement are not confirmed.
