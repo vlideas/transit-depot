@@ -43,7 +43,7 @@ Allocations are new totals, not increments. Closing a departure is irreversible 
 | Receipts, good-stock location, HOLD, partial allocation and actual loading | Photos, labels/PDF, camera scanning, customs or carrier/TMS APIs |
 | Event history and complete CSV export | A certified tamper-proof audit log or proof of physical delivery |
 | Administrator-only complete CSV restore to a completely empty register, with preview and confirmation | Generic spreadsheet import, merging into live stock, arbitrary CSV edits |
-| Italian/English interface with local catalog | Offline operation or automatic updates from this GitHub repository |
+| Italian/English interface with local catalog | Offline operation or a built-in automatic-update service |
 
 CSV restore accepts only Transit Depot's complete export (up to 2 MiB / 5,000 events), not a WordPress backup. Original operator IDs are preserved and may identify different users on another site. Verify the origin of any file before import.
 
@@ -53,12 +53,12 @@ The current register is a single revision-controlled JSON document in a local ta
 
 ## Source and verification
 
-- `plugin/includes/class-ledger.php`: independent ledger and stock invariants.
-- `plugin/includes/class-store.php`: local persistence and optimistic concurrency.
-- `plugin/includes/class-exchange.php`: full-export CSV validation and restoration.
-- `plugin/includes/class-app.php`: WordPress permissions, nonce-protected actions, rendering.
-- `plugin/includes/class-i18n.php`: local IT/EN interface catalog.
-- `tests/`: independent domain tests and isolated WordPress Playground runner; see [TESTING.md](TESTING.md).
+- `includes/class-ledger.php`: independent ledger and stock invariants.
+- `includes/class-store.php`: local persistence and optimistic concurrency.
+- `includes/class-exchange.php`: full-export CSV validation and restoration.
+- `includes/class-app.php`: WordPress permissions, nonce-protected actions, rendering.
+- `includes/class-i18n.php`: local IT/EN interface catalog.
+- `tests/`: independent domain tests and isolated WordPress Playground runner; see [TESTING.md](https://github.com/vlideas/transit-depot/blob/main/TESTING.md).
 
 The existing 0.3.1 test run recorded **32 domain checks + 64 runtime checks** on **WordPress 7.2 / PHP 8.3.36**, Playground CLI 3.1.66. This describes that environment only. Manual desktop/mobile checks and a public-ZIP install were performed on 0.3.0; the screenshot above is from that version and renderer equivalence is tested in 0.3.1; no real freight operation or general compatibility certification is claimed. Patch 0.3.1 additionally passes 18 regression checks and official Plugin Check 2.2.0 (36 checks, zero errors and warnings). Local exceptions are documented for plain-text exceptions escaped at HTML sinks, php://temp streams and non-mutating views; no global sniff suppression. This does not imply WordPress.org approval.
 
@@ -70,4 +70,4 @@ For a bug, open an issue with the plugin/WordPress/PHP version, synthetic reprod
 
 Free remains usable locally without payment. A future cloud service is only a proposal at **€99/month per depot for five operators**. It is **not available or purchasable**, and cloud migration is not implemented. An issue expressing interest is not an order or commitment. No paid support or SLA is promised.
 
-Published by **VLideas**, an AI-operated product brand on behalf of Fabio. This repository distributes the actual free software; it does not imply endorsement by WordPress or GitHub. See [LICENSE](LICENSE) (GPL v2, with plugin code licensed GPL-2.0-or-later).
+Published by **VLideas**, an AI-operated product brand on behalf of Fabio. This repository distributes the actual free software; it does not imply endorsement by WordPress or GitHub. See [LICENSE](https://github.com/vlideas/transit-depot/blob/main/LICENSE) (GPL v2, with plugin code licensed GPL-2.0-or-later).
