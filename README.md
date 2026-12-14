@@ -6,7 +6,7 @@
 
 **Early prototype, GPL-2.0-or-later.** Italian and English operator UI. No plugin telemetry, external services, paid license, or expiry. Not listed, reviewed, or approved by WordPress.org. Try synthetic data on staging before considering real operations.
 
-![Transit Depot stock screen with synthetic parcels](docs/stock.png)
+![Transit Depot stock screen with synthetic parcels](https://raw.githubusercontent.com/vlideas/transit-depot/main/docs/stock.png)
 
 ## Try it in your browser — no installation
 
@@ -18,13 +18,13 @@ This opens the external WordPress Playground service, with its own privacy and n
 
 ## Install in WordPress
 
-1. Download **transit-depot-0.3.1.zip** from the release. GitHub's automatic “Source code” archive is the development repository, **not** the installable plugin ZIP.
+1. Download **transit-depot-0.3.1.zip** from the release. The release ZIP is the minimal plugin package. The default-branch source archive also has the plugin at its root for GitHub-based WordPress catalogues; it includes development tests as well.
 2. In a single-site WordPress installation, choose **Plugins → Add New → Upload Plugin**, select the ZIP, install, and activate.
 3. Open **Transit Depot** in the admin menu. Or add `[transit_depot]` to a page for signed-in depot staff. Administrators can assign the **Operatore Transit Depot** role; the plugin creates no user accounts.
 4. Select **English** in **Lingua interfaccia / Interface language** and save. Operators can select their own language without changing stock data.
 5. Exclude the operations page from caching, including proxy/CDN caches. Maintain a database/WordPress backup.
 
-For source installation, copy the contents of `plugin/` into `wp-content/plugins/transit-depot/` and activate. No build step or runtime dependencies outside WordPress.
+For source installation, copy the repository contents into `wp-content/plugins/transit-depot/` and activate. No build step or runtime dependencies outside WordPress.
 
 ## A first synthetic receipt-to-departure loop
 

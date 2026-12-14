@@ -9,13 +9,12 @@ import io,shutil,sys,urllib.request,zipfile
 from pathlib import Path
 root,temp=map(Path,sys.argv[1:])
 with zipfile.ZipFile(root/'asset/transit-depot-0.3.1.zip') as archive:
-    source={str(p.relative_to(root/'plugin')):p.read_bytes() for p in (root/'plugin').rglob('*') if p.is_file()}
+    source={n: (root/n).read_bytes() for n in ['LICENSE', 'assets/app.css', 'includes/class-app.php', 'includes/class-exchange.php', 'includes/class-i18n.php', 'includes/class-ledger.php', 'includes/class-store.php', 'readme.txt', 'transit-depot.php']}
     packaged={n.removeprefix('transit-depot/'):archive.read(n) for n in archive.namelist() if not n.endswith('/')}
     assert source==packaged,'Candidate ZIP differs from current source'
     archive.extractall(temp/'plugins')
 zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://downloads.wordpress.org/plugin/plugin-check.2.2.0.zip').read())).extractall(temp/'plugins')
 shutil.copytree(root/'tests',temp/'plugins/transit-depot/tests')
-shutil.copytree(root/'plugin/includes',temp/'plugins/transit-depot/plugin/includes')
 PY
 python3 "$ROOT/tests/prepare-baseline.py" "$TEMP/plugins/transit-depot/tests"
 npx --yes @wp-playground/cli@3.1.66 run-blueprint \

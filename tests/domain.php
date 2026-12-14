@@ -1,5 +1,5 @@
 <?php
-if (!class_exists('TransitDepot\\Ledger')) { require_once __DIR__ . '/../plugin/includes/class-ledger.php'; }
+if (!class_exists('TransitDepot\\Ledger')) { require_once __DIR__ . '/../includes/class-ledger.php'; }
 use TransitDepot\Ledger;
 $count = 0;
 function td_check($value, $name) {
@@ -59,7 +59,7 @@ td_check($before===$l->data(),'invalid multi-line load is atomic');
 $run('close',array('id'=>'OUT-C','loads'=>array('COL-1'=>1,'COL-2'=>1),'reason'=>'consolidato parziale'));
 td_check($l->balance('COL-2')['available']===1,'multiple receipts consolidate with partial residue');
 td_check((new Ledger($l->data()))->data()===$l->data(),'ledger serialization roundtrip');
-if (!class_exists('TransitDepot\\Exchange')) { require_once __DIR__ . '/../plugin/includes/class-exchange.php'; }
+if (!class_exists('TransitDepot\\Exchange')) { require_once __DIR__ . '/../includes/class-exchange.php'; }
 $csv=TransitDepot\Exchange::csv($l, 100);
 td_check(TransitDepot\Exchange::parse($csv)->data()===$l->data(),'pure CSV roundtrip of multi-departure historical ledger');
 $empty_csv=TransitDepot\Exchange::csv(new Ledger(),0);
